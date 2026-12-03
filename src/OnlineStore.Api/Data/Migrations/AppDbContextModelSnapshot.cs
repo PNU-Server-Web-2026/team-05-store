@@ -96,7 +96,10 @@ namespace OnlineStore.Api.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Customers", (string)null);
+                    b.ToTable("Customers", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Customers_Phone_E164", "\"Phone\" ~ '^\\+[1-9]\\d{1,14}$'");
+                        });
                 });
 
             modelBuilder.Entity("OnlineStore.Api.Features.Products.Product", b =>

@@ -12,7 +12,7 @@ using OnlineStore.Api.Data;
 namespace OnlineStore.Api.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261126110821_AddCustomer")]
+    [Migration("20261203193808_AddCustomer")]
     partial class AddCustomer
     {
         /// <inheritdoc />
@@ -99,7 +99,10 @@ namespace OnlineStore.Api.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Customers", (string)null);
+                    b.ToTable("Customers", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Customers_Phone_E164", "\"Phone\" ~ '^\\+[1-9]\\d{1,14}$'");
+                        });
                 });
 
             modelBuilder.Entity("OnlineStore.Api.Features.Products.Product", b =>

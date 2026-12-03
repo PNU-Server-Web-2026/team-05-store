@@ -25,6 +25,7 @@ namespace OnlineStore.Api.Data.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Customers", x => x.Id);
+                    table.CheckConstraint("CK_Customers_Phone_E164", "\"Phone\" ~ '^\\+[1-9]\\d{1,14}$'");
                 });
         }
 

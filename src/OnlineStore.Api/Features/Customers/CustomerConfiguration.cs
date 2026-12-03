@@ -10,7 +10,9 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
 {
     public void Configure(EntityTypeBuilder<Customer> builder)
     {
-        builder.ToTable("Customers");
+        builder.ToTable("Customers", table => table.HasCheckConstraint(
+            "CK_Customers_Phone_E164",
+            "\"Phone\" ~ '^\\+[1-9]\\d{1,14}$'"));
 
         builder.HasKey(customer => customer.Id);
 

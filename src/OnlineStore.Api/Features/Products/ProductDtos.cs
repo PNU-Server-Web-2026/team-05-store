@@ -7,6 +7,7 @@ public sealed record CreateProductRequest
 {
     [Required(AllowEmptyStrings = false)]
     [MaxLength(200)]
+    [NoNullCharacter]
     public string Name { get; init; } = default!;
 
     [Required(AllowEmptyStrings = false)]
@@ -19,6 +20,7 @@ public sealed record CreateProductRequest
     public decimal Price { get; init; }
 
     [MaxLength(4000)]
+    [NoNullCharacter]
     public string? Description { get; init; }
 
     public bool IsActive { get; init; }
@@ -28,6 +30,7 @@ public sealed record UpdateProductRequest
 {
     [Required(AllowEmptyStrings = false)]
     [MaxLength(200)]
+    [NoNullCharacter]
     public string Name { get; init; } = default!;
 
     [Required(AllowEmptyStrings = false)]
@@ -40,6 +43,7 @@ public sealed record UpdateProductRequest
     public decimal Price { get; init; }
 
     [MaxLength(4000)]
+    [NoNullCharacter]
     public string? Description { get; init; }
 
     public bool IsActive { get; init; }

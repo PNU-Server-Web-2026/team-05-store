@@ -186,6 +186,25 @@ public sealed class ProductsValidationTests(ApiFactory factory) : IntegrationTes
             $"/api/products/{id}",
             new StringContent(json, Encoding.UTF8, "application/json"));
 
+    [Fact]
+    public async Task Post_WhenNameContainsNullCharacter_ReturnsValidationProblemForName()
+    {
+        var response = await PostJsonAsync("""{"name":"Bad\u0000Name","sku":"SKU-NULL","price":10,"isActive":true}""");
+
+        await ValidationProblemAssert.AssertHasFieldErrorAsync(response, "Name");
+    }
+
+    [Fact]
+    public async Task Put_WhenDescriptionContainsNullCharacter_ReturnsValidationProblemForDescription()
+    {
+        var created = await CreateAsync();
+        var response = await PutJsonAsync(
+            created.Id,
+            $$"""{"name":"{{created.Name}}","sku":"{{created.Sku}}","price":10,"description":"ok\u0000tail","isActive":true}""");
+
+        await ValidationProblemAssert.AssertHasFieldErrorAsync(response, "Description");
+    }
+
     private async Task<ProductResponse> CreateAsync()
     {
         var suffix = Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();

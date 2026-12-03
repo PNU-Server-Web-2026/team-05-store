@@ -74,8 +74,15 @@ public sealed class ProductService(AppDbContext db) : IProductService
         entity.Description = request.Description;
         entity.IsActive = request.IsActive;
 
-        await db.SaveChangesAsync(cancellationToken);
-        return true;
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return false;
+        }
     }
 
     public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)
@@ -88,7 +95,14 @@ public sealed class ProductService(AppDbContext db) : IProductService
         }
 
         db.Products.Remove(entity);
-        await db.SaveChangesAsync(cancellationToken);
-        return true;
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return false;
+        }
     }
 }

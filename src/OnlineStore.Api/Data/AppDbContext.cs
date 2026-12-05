@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using OnlineStore.Api.Features.Categories;
+using OnlineStore.Api.Features.Customers;
 using OnlineStore.Api.Features.Products;
 using OnlineStore.Api.Features.Warehouses;
 
@@ -18,6 +19,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Product> Products => Set<Product>();
 
     public DbSet<Warehouse> Warehouses => Set<Warehouse>();
+
+    public DbSet<Customer> Customers => Set<Customer>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

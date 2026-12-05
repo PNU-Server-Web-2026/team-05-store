@@ -128,6 +128,21 @@ erDiagram
 | `Address` | `character varying(300)` | NOT NULL |
 | `Priority` | `integer` | NOT NULL, CHECK 1–100 |
 
+### Customer (#21)
+
+Таблиця `Customers` (міграція `AddCustomer`). Поля з issue #21 і діаграми S1. Унікальний `Email` — #29; зв’язок з `Order` — #45, з `User` — #66.
+
+На діаграмі **S1** поле називається `DeliveryAddress`; у схемі EF/PostgreSQL — **`ShippingAddress`** (та сама адреса доставки).
+
+| Стовпець | Тип у PostgreSQL | Обмеження |
+|----------|------------------|-----------|
+| `Id` | `uuid` | PK |
+| `FirstName` | `character varying(100)` | NOT NULL |
+| `LastName` | `character varying(100)` | NOT NULL |
+| `Email` | `character varying(320)` | NOT NULL |
+| `Phone` | `character varying(20)` | NOT NULL, CHECK E.164 (`+[1-9]…`) |
+| `ShippingAddress` | `character varying(300)` | NOT NULL |
+
 ---
 
 ## Цільова модель (TZ §2.2–2.3 + issues S4–S8)

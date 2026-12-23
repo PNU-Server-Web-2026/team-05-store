@@ -94,7 +94,7 @@ erDiagram
 
 ### Category (#17)
 
-Перша таблиця `Categories` (міграція `AddCategory`). Поля з issue #17 і діаграми S1. Унікальний індекс `Slug` — задача #29; дерево (`ParentCategoryId`) — #43; зв’язок з `Product` — #30.
+Перша таблиця `Categories` (міграція `AddCategory`). Поля з issue #17 і діаграми S1. Унікальний індекс `Slug` — задача #29; дерево (`ParentId`, міграція `AddCategoryParent`) — #43; зв’язок з `Product` — #30.
 
 | Стовпець | Тип у PostgreSQL | Обмеження |
 |----------|------------------|-----------|
@@ -102,10 +102,13 @@ erDiagram
 | `Name` | `character varying(100)` | NOT NULL |
 | `Slug` | `character varying(100)` | NOT NULL |
 | `Description` | `character varying(1000)` | NULL |
+| `ParentId` | `uuid` | NULL, FK → `Categories.Id`, ON DELETE RESTRICT, індекс |
+
+На діаграмі S1 поле назване `ParentCategoryId`; у REST і EF (#43) — `ParentId` / `parentId`. Цикл заборонений (400). Видалення категорії з дочірніми категоріями або товарами — 409.
 
 ### Product (#19)
 
-Таблиця `Products` (міграція `AddProduct`). Поля з issue #19 і діаграми S1. Унікальний індекс `Sku` і check `Price > 0` — задача #29; `CategoryId` — #30; `SupplierId` — #31; global query filter для `IsActive` — #38.
+Таблиця `Products` (міграція `AddProduct`). Поля з issue #19 і діаграми S1. Унікальний індекс `Sku` і check `Price > 0` — задача #29; `CategoryId` додано в #43 як nullable FK з **Restrict**, щоб видалення категорії з товарами давало 409 (обов’язковість і Product API — #30); `SupplierId` — #31; global query filter для `IsActive` — #38.
 
 | Стовпець | Тип у PostgreSQL | Обмеження |
 |----------|------------------|-----------|
@@ -115,6 +118,7 @@ erDiagram
 | `Price` | `numeric(18,2)` | NOT NULL |
 | `Description` | `character varying(4000)` | NULL |
 | `IsActive` | `boolean` | NOT NULL |
+| `CategoryId` | `uuid` | NULL, FK → `Categories.Id`, ON DELETE RESTRICT |
 
 ### Warehouse (#23)
 

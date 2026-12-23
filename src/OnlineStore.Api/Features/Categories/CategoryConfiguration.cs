@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace OnlineStore.Api.Features.Categories;
 
 /// <summary>
-/// Конфігурація таблиці Categories: довжини рядків і обов'язковість полів.
+/// Конфігурація таблиці Categories: довжини рядків, обов'язковість полів і самопосилання дерева.
 /// </summary>
 public class CategoryConfiguration : IEntityTypeConfiguration<Category>
 {
@@ -24,5 +24,10 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
 
         builder.Property(category => category.Description)
             .HasMaxLength(1000);
+
+        builder.HasOne(category => category.Parent)
+            .WithMany(category => category.Children)
+            .HasForeignKey(category => category.ParentId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

@@ -15,6 +15,8 @@ public sealed record CreateCategoryRequest
 
     [MaxLength(1000)]
     public string? Description { get; init; }
+
+    public Guid? ParentId { get; init; }
 }
 
 public sealed record UpdateCategoryRequest
@@ -30,6 +32,13 @@ public sealed record UpdateCategoryRequest
 
     [MaxLength(1000)]
     public string? Description { get; init; }
+
+    public Guid? ParentId { get; init; }
 }
 
-public sealed record CategoryResponse(Guid Id, string Name, string Slug, string? Description);
+public sealed record CategoryResponse(
+    Guid Id,
+    string Name,
+    string Slug,
+    string? Description,
+    Guid? ParentId);

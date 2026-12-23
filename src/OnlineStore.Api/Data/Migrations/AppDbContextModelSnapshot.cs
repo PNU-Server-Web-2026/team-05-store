@@ -53,12 +53,17 @@ namespace OnlineStore.Api.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Slug")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ParentId");
 
                     b.ToTable("Categories", (string)null);
                 });
@@ -67,6 +72,9 @@ namespace OnlineStore.Api.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CategoryId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Description")
@@ -91,6 +99,8 @@ namespace OnlineStore.Api.Data.Migrations
                         .HasColumnType("character varying(30)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Products", (string)null);
                 });
@@ -125,6 +135,29 @@ namespace OnlineStore.Api.Data.Migrations
                         {
                             t.HasCheckConstraint("CK_Warehouses_Priority", "\"Priority\" >= 1 AND \"Priority\" <= 100");
                         });
+                });
+
+            modelBuilder.Entity("OnlineStore.Api.Features.Categories.Category", b =>
+                {
+                    b.HasOne("OnlineStore.Api.Features.Categories.Category", "Parent")
+                        .WithMany("Children")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("OnlineStore.Api.Features.Products.Product", b =>
+                {
+                    b.HasOne("OnlineStore.Api.Features.Categories.Category", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("OnlineStore.Api.Features.Categories.Category", b =>
+                {
+                    b.Navigation("Children");
                 });
 #pragma warning restore 612, 618
         }

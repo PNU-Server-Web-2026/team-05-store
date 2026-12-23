@@ -13,6 +13,13 @@ public class CategoriesController(ICategoryService categories) : ControllerBase
         return Ok(result);
     }
 
+    [HttpGet("tree")]
+    public async Task<ActionResult<IReadOnlyList<CategoryTreeNode>>> GetTree(CancellationToken cancellationToken)
+    {
+        var result = await categories.GetTreeAsync(cancellationToken);
+        return Ok(result);
+    }
+
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<CategoryResponse>> GetById(Guid id, CancellationToken cancellationToken)
     {

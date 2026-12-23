@@ -13,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 // у папці фічі (наприклад, builder.Services.AddHotelsFeature();), див. CONTRIBUTING.md.
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<DomainExceptionHandler>();
 builder.Services.AddOpenApi(options =>
 {
     options.AddDocumentTransformer((document, context, cancellationToken) =>
@@ -38,6 +39,7 @@ var app = builder.Build();
 
 // HTTP-конвеєр. Correlation ID — першим, щоб був у всіх логах і відповідях.
 app.UseCorrelationId();
+app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     // OpenAPI-документ: /openapi/v1.json

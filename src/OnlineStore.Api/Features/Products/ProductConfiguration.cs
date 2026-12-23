@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using OnlineStore.Api.Features.Categories;
 
 namespace OnlineStore.Api.Features.Products;
 
@@ -31,5 +32,12 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 
         builder.Property(product => product.IsActive)
             .IsRequired();
+
+        // Restrict: категорію з товарами не можна видалити (#43 / TZ §2.4 п. 9).
+        // Поле поки nullable, доки #30 не зробить CategoryId обов'язковим у Product API.
+        builder.HasOne<Category>()
+            .WithMany()
+            .HasForeignKey(product => product.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

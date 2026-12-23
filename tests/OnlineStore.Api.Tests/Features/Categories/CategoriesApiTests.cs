@@ -32,6 +32,7 @@ public sealed class CategoriesApiTests(ApiFactory factory) : IntegrationTestBase
         Assert.Equal(created.Name, body.Name);
         Assert.Equal(created.Slug, body.Slug);
         Assert.Equal(created.Description, body.Description);
+        Assert.Null(body.ParentId);
     }
 
     [Fact]
@@ -56,6 +57,7 @@ public sealed class CategoriesApiTests(ApiFactory factory) : IntegrationTestBase
         Assert.Equal(request.Name, body.Name);
         Assert.Equal(request.Slug, body.Slug);
         Assert.Equal(request.Description, body.Description);
+        Assert.Null(body.ParentId);
         Assert.NotNull(response.Headers.Location);
         Assert.Equal($"/api/categories/{body.Id}", response.Headers.Location.AbsolutePath);
 

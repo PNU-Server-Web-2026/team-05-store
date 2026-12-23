@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using OnlineStore.Api.Features.Auth;
 using OnlineStore.Api.Features.Categories;
 using OnlineStore.Api.Features.Products;
 using OnlineStore.Api.Features.Warehouses;
@@ -7,8 +10,10 @@ namespace OnlineStore.Api.Data;
 
 /// <summary>
 /// Контекст бази даних застосунку.
+/// Identity-таблиці живуть у тому самому контексті, що й каталог.
 /// </summary>
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options)
+    : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
 {
     /// <summary>Test-infra table for Respawn reset checks (issue #6).</summary>
     public DbSet<IntegrationResetProbe> IntegrationResetProbes => Set<IntegrationResetProbe>();

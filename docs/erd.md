@@ -128,6 +128,17 @@ erDiagram
 | `Address` | `character varying(300)` | NOT NULL |
 | `Priority` | `integer` | NOT NULL, CHECK 1–100 |
 
+### User / Identity (#62)
+
+Облікові записи через ASP.NET Core Identity у тому ж `AppDbContext` (міграція `AddIdentity`). `User.Id` — `uuid`, як і в решти API. Пароль лише в `PasswordHash`. Зв’язок `Customer.UserId` — задача #66.
+
+| Таблиця | Призначення |
+|---------|-------------|
+| `AspNetUsers` | користувачі: `Id`, `Email`, `NormalizedEmail` (унікальний), `PasswordHash` |
+| `AspNetRoles` | ролі Identity |
+| `AspNetUserRoles` | зв’язок користувач–роль |
+| `AspNetUserClaims` / `AspNetRoleClaims` / `AspNetUserLogins` / `AspNetUserTokens` | службові таблиці Identity |
+
 ---
 
 ## Цільова модель (TZ §2.2–2.3 + issues S4–S8)

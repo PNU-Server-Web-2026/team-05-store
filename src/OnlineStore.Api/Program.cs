@@ -1,5 +1,6 @@
 using OnlineStore.Api.Common;
 using OnlineStore.Api.Data;
+using OnlineStore.Api.Features.Auth;
 using OnlineStore.Api.Features.Categories;
 using OnlineStore.Api.Features.Health;
 using OnlineStore.Api.Features.Products;
@@ -13,6 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 // у папці фічі (наприклад, builder.Services.AddHotelsFeature();), див. CONTRIBUTING.md.
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<DomainExceptionHandler>();
 builder.Services.AddOpenApi(options =>
 {
     options.AddDocumentTransformer((document, context, cancellationToken) =>
@@ -28,6 +30,7 @@ builder.Services.AddOpenApi(options =>
     });
 });
 builder.Services.AddHealthFeature();
+builder.Services.AddAuthFeature();
 builder.Services.AddCategoriesFeature();
 builder.Services.AddProductsFeature();
 
@@ -38,6 +41,7 @@ var app = builder.Build();
 
 // HTTP-конвеєр. Correlation ID — першим, щоб був у всіх логах і відповідях.
 app.UseCorrelationId();
+app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     // OpenAPI-документ: /openapi/v1.json
